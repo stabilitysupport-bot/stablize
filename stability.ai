@@ -1,0 +1,129 @@
+{
+  "name": "stability-support-bot",
+  "version": "1.0.0",
+  "description": "AI Assistant for Stability Support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2"
+  }
+}
+{
+  "name": "stability-support-bot",
+  "version": "1.0.0",
+  "description": "AI Assistant for Stability Support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2"
+  }
+}require("dotenv").config();
+
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+app.use(express.static("public"));
+
+app.post("/chat", (req, res) => {
+
+    const message = req.body.message.toLowerCase();
+
+    let reply = "I'm here to help you with Stability Support.";
+
+    if(message.includes("housing")){
+        reply = "We help connect people with housing resources and stability planning.";
+    }
+
+    else if(message.includes("grant")){
+        reply = "Stability Support helps nonprofits and individuals locate funding opportunities.";
+    }
+
+    else if(message.includes("course")){
+        reply = "Members of Stability Support may qualify to receive our financial stability courses at no cost.";
+    }
+
+    else if(message.includes("membership")){
+        reply = "Membership includes coaching, financial education, and community support.";
+    }
+
+    else if(message.includes("hello")){
+        reply = "Hello! Welcome to Stability Support. How can I help you today?";
+    }
+
+    res.json({
+        reply
+    });
+
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});body{
+
+font-family:Arial;
+
+background:#f5f5f5;
+
+display:flex;
+
+justify-content:center;
+
+padding-top:50px;
+
+}
+
+.chat{
+
+background:white;
+
+padding:30px;
+
+width:450px;
+
+border-radius:10px;
+
+box-shadow:0 0 10px rgba(0,0,0,.2);
+
+}
+
+input{
+
+width:100%;
+
+padding:10px;
+
+margin-top:15px;
+
+}
+
+button{
+
+margin-top:10px;
+
+padding:10px;
+
+width:100%;
+
+background:#2c7be5;
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+
+}
